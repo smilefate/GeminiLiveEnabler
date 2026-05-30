@@ -1,0 +1,8 @@
+__pycache__/
+build/
+dist/
+*.spec
+.vscode/
+*.bak
+*.tmp
+ChromeEnabler_Icons/
