@@ -1,30 +1,96 @@
-# Gemini Live Enabler 🚀
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Gemini Live Enabler v2.0: Windows utility for Chrome's built-in Gemini features, with channel detection, flag discovery, and backups">
+</p>
 
-> A lightweight GUI utility to forcefully enable Google Chrome's region-locked built-in AI (GLIC) and Gemini Live features on Windows.
+<h1 align="center">Gemini Live Enabler for Chrome on Windows</h1>
 
-![Release](https://img.shields.io/github/v/release/smilefate/GeminiLiveEnabler?style=flat-square)
-![Platform](https://img.shields.io/badge/platform-Windows-blue?style=flat-square)
-![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+<p align="center">
+  <a href="https://github.com/smilefate/GeminiLiveEnabler/releases"><img src="https://img.shields.io/github/v/release/smilefate/GeminiLiveEnabler?style=flat-square&color=4C8DF6" alt="Latest Release"></a>
+  <img src="https://img.shields.io/badge/platform-Windows-1A1D24?style=flat-square&logo=windows&logoColor=4C8DF6" alt="Windows">
+  <img src="https://img.shields.io/badge/UI-English%20%2F%20Türkçe-1A1D24?style=flat-square" alt="English and Turkish interface">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ECC71?style=flat-square" alt="MIT License"></a>
+</p>
 
-## 📌 The Problem
-Google restricts its latest built-in AI capabilities (like "Ask Gemini" and GLIC) in specific regions. This tool bypasses these restrictions by patching the internal configurations of **Google Chrome and its official variants (Stable, Beta, Dev, Canary)**.
+**Gemini Live Enabler** is a Windows desktop utility for managing Chrome's built-in **Gemini Live (GLIC)** and **Ask Gemini** flags. It detects Chrome Stable, Beta, Dev, and Canary, discovers flags supported by each installed build, and backs up the local files it changes.
 
-## ✨ Features
-* **Standalone Execution:** No installation required. Just download the release `.exe` and run it with a single click.
-* **Auto-Backup:** Automatically creates a backup of your original files (`.bak`) before making any modifications.
-* **Multi-Variant Support:** Works with Chrome Stable, Beta, Dev, and Canary.
+> This tool changes local Chrome configuration; it cannot guarantee that Google will make a feature available to a particular account, region, or Chrome build. It is an independent community project and is not affiliated with Google.
 
-## 💡 Usage Tip (Important)
-Chrome's background updater may silently revert the region settings back to your physical location during future updates. To maintain permanent access to GLIC and Gemini Live features, using a **US-based VPN** is recommended. If features disappear after an update, simply run this tool again.
+<p align="center">
+  <a href="./assets/readme/glic-demo.mp4"><img src="./assets/readme/glic-demo-poster.jpg" width="100%" alt="Illustrative Gemini Live Enabler demo showing GLIC disabled, the Ask Gemini toolbar button appearing, and the Gemini panel opening"></a>
+</p>
 
-## 📸 Screenshots
+<p align="center"><sub>Illustrative UI mockup; this is not live Chrome footage.</sub></p>
 
-| Main Dashboard | Details & Configuration |
-| :---: | :---: |
-| <img src="assets/main.png" width="400"> | <img src="assets/details.png" width="400"> |
+## Quick Start
 
-## ⚠️ Security Notice (False Positives)
-This tool is compiled using PyInstaller as a standalone executable. Because it patches internal browser files, **Windows Defender or SmartScreen may flag it as a False Positive (e.g., "Unknown Publisher").**
+1. Download **`GeminiLiveEnabler.exe`** from [GitHub Releases](https://github.com/smilefate/GeminiLiveEnabler/releases).
+2. Double-click the file; no installer or Python setup is needed.
+3. Choose **Enable Gemini Live on All**, or open **Details** to manage one Chrome channel.
+4. Confirm the browser-close prompt, then sign in to a Google account in the Chrome profile where you want to use Gemini.
 
-* **To Run:** Click `More info` ➔ `Run anyway`.
-* The codebase is 100% open-source. You can inspect the Python scripts and compile the `.exe` yourself.
+The app closes the target Chrome channel before editing its files. Save any work in that browser first. Since the release executable is not code-signed, Windows SmartScreen may show an **Unknown Publisher** warning; review the source or build the app yourself before choosing whether to run it.
+
+## What It Changes
+
+<p align="center">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="Workflow: detect a Chrome channel, discover GLIC flags in chrome.dll, back up and patch local settings, then verify or restore">
+</p>
+
+- **Channel-aware changes:** Select Stable, Beta, Dev, or Canary. The app targets the selected channel's Chrome processes rather than closing every Chrome channel.
+- **Channel-aware flag choices:** The main editor combines flags discovered across installed Chrome channels; global apply filters choices against each target channel's own catalog. A browser detail editor shows only that channel's discovered flags. Flags unsupported by a specific Chrome build are skipped for that channel. If a DLL catalog cannot be read, only the primary `#glic` option is shown and unverified extras are skipped.
+- **Profile and region settings:** Applies GLIC-specific eligibility preferences and Chrome region metadata. It does not change Chrome's interface language or profile language preferences.
+- **Backups and recovery:** Creates `.bak` copies of Chrome `Local State` and profile `Preferences` before changing them. **Disable** explicitly sets the primary `#glic` flag to **Disabled** (`glic@2`); other GLIC flags changed by the app return to their recorded prior values, or to **Default** if they were not previously set. Unrelated flags are retained. **Reset to Default** restores recorded pre-existing GLIC flags and removes tool-applied flags. Use **Restore Backup** for a full file-level restore. If an older release changed language preferences, reset may not restore their original order; use **Restore Backup** or adjust them in Chrome settings.
+- **Account status:** Shows whether a Google account is present in the detected Chrome profiles.
+
+## New in v2.0
+
+| Feature | Details |
+| --- | --- |
+| Live flag discovery | Scans installed Chrome binaries locally and lists supported GLIC, Spark, and Actor flags. |
+| Presets and flag editor | Choose **#glic Only**, **Essential**, **Essential + Spark/Actor**, or **All Safe**; search and set individual flags to Default, Enabled, or Disabled. Saving a changed selection while GLIC is active exposes an **Apply Flag Changes** action on the browser detail and main screens. |
+| Profile account alerts | Highlights profiles without a detected Google account. |
+| Update notice | Checks the GitHub latest-release redirect no more than once every 24 hours during normal operation. |
+| English and Turkish UI | Chooses a default from Chrome's UI language (or Windows language), and lets you switch in the app. |
+| Single-instance guard | Prevents a second copy of the utility from running at the same time. |
+
+See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the v2.0 release summary.
+
+## Privacy and Limitations
+
+- Chrome profile configuration is read and edited **locally**; the app does not need an API key or Google password.
+- The flag editor's custom choices are stored in `%LOCALAPPDATA%\GeminiLiveEnabler\.glic_user_config.json`, not beside the EXE. This keeps the release folder to a single executable while preserving choices between launches.
+- No analytics or telemetry code was found in the release source. The app does make limited network requests: it checks GitHub Releases for an update and may download Chrome channel icons from `raw.githubusercontent.com` on first use. These requests do not upload Chrome profile files.
+- The app supports Windows and the standard Chrome Stable, Beta, Dev, and Canary install locations. Custom Chrome profiles or nonstandard install paths may not be detected.
+- Google account status, server-side eligibility, staged rollouts, and Chrome updates can affect whether Gemini appears. Re-run the app after Chrome updates if needed; a local configuration change is not a service-availability guarantee.
+
+## Frequently Asked Questions
+
+### Should I use a U.S. VPN for Ask Gemini or GLIC?
+
+If Ask Gemini or GLIC appears unavailable in your region, testing with a VPN set to a U.S. location may help. A VPN is optional and cannot guarantee access: Google's Gemini web app availability is separate from Chrome's built-in GLIC rollout, which can also depend on account eligibility and Chrome version. Check [Google's current country and language availability](https://support.google.com/gemini/answer/13575153?hl=en) and follow applicable Google terms and local laws.
+
+### Does enabling GLIC leave all existing Chrome settings unchanged?
+
+Not entirely: enabling intentionally changes GLIC-related flags, region metadata, and selected GLIC profile preferences. It leaves unrelated flags and Chrome language preferences unchanged. The original files are backed up; use **Restore Backup** for a full file-level rollback. **Disable** sets the primary `#glic` flag to **Disabled** (`glic@2`) and returns other app-changed GLIC flags to their recorded prior values, or to **Default** when they had no prior value. **Reset to Default** restores recorded original GLIC flags. Neither is a substitute for restoring the complete backup.
+
+## Run or Build from Source
+
+Requires Python 3.10 or later on Windows.
+
+```powershell
+python -m pip install -r requirements.txt
+python app.py
+```
+
+To build a single-file, windowed executable:
+
+```powershell
+python -m pip install pyinstaller
+python -m PyInstaller --noconfirm --clean --onefile --windowed --optimize 2 --collect-all customtkinter --name GeminiLiveEnabler --icon "assets/app_logo.ico" --add-data "assets/app_logo.png;assets" --add-data "assets/app_logo.ico;assets" --distpath dist --workpath "build\pyinstaller" --specpath . app.py
+```
+
+The executable is written to `dist\GeminiLiveEnabler.exe`. PyInstaller builds are platform-specific, so create the Windows release on Windows.
+
+## License
+
+Released under the [MIT License](LICENSE).

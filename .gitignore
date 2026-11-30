@@ -6,3 +6,5 @@ dist/
 *.bak
 *.tmp
 ChromeEnabler_Icons/
+.glic_user_config.json
+.glic_flags_cache*.json

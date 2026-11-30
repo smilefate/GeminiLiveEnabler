@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="270" viewBox="0 0 1200 270"
+     role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">How Gemini Live Enabler Works</title>
+  <desc id="wf-desc">Four-step safe patching workflow: detect channel, scan chrome.dll flags, create .bak backups and patch, and verify Google account sign-in or restore anytime.</desc>
+
+  <rect width="1200" height="270" rx="18" fill="#111318"/>
+  <rect x="1" y="1" width="1198" height="268" rx="17" fill="none" stroke="#2A2F3A" stroke-width="2"/>
+
+  <!-- Step 1 -->
+  <g transform="translate(36 38)">
+    <rect width="252" height="194" rx="14" fill="#1A1D24" stroke="#2A2F3A" stroke-width="1.5"/>
+    <text x="22" y="40" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" font-weight="700" fill="#4C8DF6">STEP 01</text>
+    <text x="22" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#E2E2E9">Detect Channel</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#CBD5E1">Finds Chrome Stable,</text>
+    <text x="22" y="140" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#CBD5E1">Beta, Dev, Canary and</text>
+    <text x="22" y="166" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#CBD5E1">isolates target process.</text>
+  </g>
+
+  <path d="M 298 135 L 322 135" stroke="#4C8DF6" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="322,128 334,135 322,142" fill="#4C8DF6"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(342 38)">
+    <rect width="252" height="194" rx="14" fill="#1A1D24" stroke="#2A2F3A" stroke-width="1.5"/>
+    <text x="22" y="40" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" font-weight="700" fill="#4C8DF6">STEP 02</text>
+    <text x="22" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#E2E2E9">Scan &amp; Configure</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#CBD5E1">Extracts GLIC flags from</text>
+    <text x="22" y="140" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#CBD5E1">chrome.dll; applies your</text>
+    <text x="22" y="166" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#CBD5E1">preset or custom picks.</text>
+  </g>
+
+  <path d="M 604 135 L 628 135" stroke="#4C8DF6" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="628,128 640,135 628,142" fill="#4C8DF6"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(648 38)">
+    <rect width="252" height="194" rx="14" fill="#1A1D24" stroke="#2A2F3A" stroke-width="1.5"/>
+    <text x="22" y="40" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" font-weight="700" fill="#2ECC71">STEP 03</text>
+    <text x="22" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#E2E2E9">Backup &amp; Patch</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#CBD5E1">Saves .bak files, sets</text>
+    <text x="22" y="140" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#CBD5E1">US / en-US + #glic, and</text>
+    <text x="22" y="166" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#CBD5E1">keeps user flags safe.</text>
+  </g>
+
+  <path d="M 910 135 L 934 135" stroke="#2ECC71" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="934,128 946,135 934,142" fill="#2ECC71"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(954 38)">
+    <rect width="210" height="194" rx="14" fill="#1A1D24" stroke="#1E5C45" stroke-width="1.5"/>
+    <text x="20" y="40" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" font-weight="700" fill="#2ECC71">STEP 04</text>
+    <text x="20" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#E2E2E9">Verify &amp; Revert</text>
+    <text x="20" y="114" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#CBD5E1">Checks Google</text>
+    <text x="20" y="140" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#CBD5E1">account status;</text>
+    <text x="20" y="166" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#CBD5E1">restore anytime.</text>
+  </g>
+</svg>
