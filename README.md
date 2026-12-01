@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/smilefate/GeminiLiveEnabler/releases"><img src="https://img.shields.io/github/v/release/smilefate/GeminiLiveEnabler?style=flat-square&color=4C8DF6" alt="Latest Release"></a>
+  <a href="https://github.com/smilefate/GeminiLiveEnabler/releases"><img src="https://img.shields.io/github/downloads/smilefate/GeminiLiveEnabler/total?style=flat-square&color=2ECC71&label=downloads" alt="Total Downloads"></a>
   <img src="https://img.shields.io/badge/platform-Windows-1A1D24?style=flat-square&logo=windows&logoColor=4C8DF6" alt="Windows">
   <img src="https://img.shields.io/badge/UI-English%20%2F%20Türkçe-1A1D24?style=flat-square" alt="English and Turkish interface">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ECC71?style=flat-square" alt="MIT License"></a>
@@ -38,8 +39,8 @@ The app closes the target Chrome channel before editing its files. Save any work
 
 - **Channel-aware changes:** Select Stable, Beta, Dev, or Canary. The app targets the selected channel's Chrome processes rather than closing every Chrome channel.
 - **Channel-aware flag choices:** The main editor combines flags discovered across installed Chrome channels; global apply filters choices against each target channel's own catalog. A browser detail editor shows only that channel's discovered flags. Flags unsupported by a specific Chrome build are skipped for that channel. If a DLL catalog cannot be read, only the primary `#glic` option is shown and unverified extras are skipped.
-- **Profile and region settings:** Applies GLIC-specific eligibility preferences and Chrome region metadata. It does not change Chrome's interface language or profile language preferences.
-- **Backups and recovery:** Creates `.bak` copies of Chrome `Local State` and profile `Preferences` before changing them. **Disable** explicitly sets the primary `#glic` flag to **Disabled** (`glic@2`); other GLIC flags changed by the app return to their recorded prior values, or to **Default** if they were not previously set. Unrelated flags are retained. **Reset to Default** restores recorded pre-existing GLIC flags and removes tool-applied flags. Use **Restore Backup** for a full file-level restore. If an older release changed language preferences, reset may not restore their original order; use **Restore Backup** or adjust them in Chrome settings.
+- **Profile, region, and language settings:** Applies GLIC-specific eligibility preferences and sets Chrome region metadata and language to United States / English (en-US) during enable operations. It leaves unrelated browser settings unchanged.
+- **Backups and recovery:** Creates `.bak` copies of Chrome `Local State` and profile `Preferences` before changing them. **Disable** explicitly sets the primary `#glic` flag to **Disabled** (`glic@2`); other GLIC flags changed by the app return to their recorded prior values, or to **Default** if they were not previously set. Unrelated flags are retained. **Reset to Default** restores recorded pre-existing GLIC flags and region/language values from the backup; if the backup already uses English (en-US) and the US region, it remains set to English / en-US.
 - **Account status:** Shows whether a Google account is present in the detected Chrome profiles.
 
 ## New in v2.0
@@ -53,8 +54,6 @@ The app closes the target Chrome channel before editing its files. Save any work
 | English and Turkish UI | Chooses a default from Chrome's UI language (or Windows language), and lets you switch in the app. |
 | Single-instance guard | Prevents a second copy of the utility from running at the same time. |
 
-See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the v2.0 release summary.
-
 ## Privacy and Limitations
 
 - Chrome profile configuration is read and edited **locally**; the app does not need an API key or Google password.
@@ -67,27 +66,11 @@ See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the v2.0 release summary.
 
 ### Should I use a U.S. VPN for Ask Gemini or GLIC?
 
-If Ask Gemini or GLIC appears unavailable in your region, testing with a VPN set to a U.S. location may help. A VPN is optional and cannot guarantee access: Google's Gemini web app availability is separate from Chrome's built-in GLIC rollout, which can also depend on account eligibility and Chrome version. Check [Google's current country and language availability](https://support.google.com/gemini/answer/13575153?hl=en) and follow applicable Google terms and local laws.
+To use Ask Gemini and other GLIC features, these features must be officially supported by Google in your region, or you must use a U.S.-location VPN service. A VPN is optional and cannot guarantee access: Google's Gemini web app availability is separate from Chrome's built-in GLIC rollout, which can also depend on account eligibility and Chrome version. Check [Google's current country and language availability](https://support.google.com/gemini/answer/13575153?hl=en) and follow applicable Google terms and local laws.
 
 ### Does enabling GLIC leave all existing Chrome settings unchanged?
 
-Not entirely: enabling intentionally changes GLIC-related flags, region metadata, and selected GLIC profile preferences. It leaves unrelated flags and Chrome language preferences unchanged. The original files are backed up; use **Restore Backup** for a full file-level rollback. **Disable** sets the primary `#glic` flag to **Disabled** (`glic@2`) and returns other app-changed GLIC flags to their recorded prior values, or to **Default** when they had no prior value. **Reset to Default** restores recorded original GLIC flags. Neither is a substitute for restoring the complete backup.
-
-## Run or Build from Source
-
-Requires Python 3.10 or later on Windows.
-
-```powershell
-python -m pip install -r requirements.txt
-python app.py
-```
-
-To build a single-file, windowed executable:
-
-```powershell
-python -m pip install pyinstaller
-python -m PyInstaller --noconfirm --clean --onefile --windowed --optimize 2 --collect-all customtkinter --name GeminiLiveEnabler --icon "assets/app_logo.ico" --add-data "assets/app_logo.png;assets" --add-data "assets/app_logo.ico;assets" --distpath dist --workpath "build\pyinstaller" --specpath . app.py
-```
+Not entirely: enabling intentionally changes GLIC-related flags, sets Chrome region metadata to the United States, and sets GLIC-related profile language preferences to English (en-US). It leaves unrelated browser settings unchanged. The original files are backed up; use **Restore Backup** for a full file-level rollback. **Disable** sets the primary `#glic` flag to **Disabled** (`glic@2`) and returns other app-changed GLIC flags to their recorded prior values, or to **Default** when they had no prior value. **Reset to Default** restores recorded original GLIC, region, and language values from the backup. Neither is a substitute for restoring the complete backup.
 
 The executable is written to `dist\GeminiLiveEnabler.exe`. PyInstaller builds are platform-specific, so create the Windows release on Windows.
 

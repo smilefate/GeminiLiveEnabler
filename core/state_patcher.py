@@ -347,6 +347,21 @@ def profil_yamala(tarayici_yolu, prof_id):
         if isinstance(veri, dict):
             degisti = False
 
+            intl_blok, d = _alt_sozluk_getir(veri, 'intl')
+            degisti = _sozluk_guncelle(intl_blok, {
+                'accept_languages': 'en-US,en',
+                'selected_languages': 'en-US,en',
+            }) or d or degisti
+
+            account_values = veri.get('account_values')
+            if isinstance(account_values, dict):
+                account_intl = account_values.get('intl')
+                if isinstance(account_intl, dict):
+                    degisti = _sozluk_guncelle(account_intl, {
+                        'accept_languages': 'en-US,en',
+                        'selected_languages': 'en-US,en',
+                    }) or degisti
+
             sync_blok, d = _alt_sozluk_getir(veri, 'sync')
             degisti = _sozluk_guncelle(sync_blok, {'glic_rollout_eligibility': True}) or d or degisti
 
@@ -425,6 +440,19 @@ def yama_islemi(isim, tarayici_yolu, hedef_profiller=None, ozel_bayrak_durumlari
 
     if veri.get('variations_country') != 'us':
         veri['variations_country'] = 'us'
+        modifiye = True
+
+    if veri.get('variations_safe_seed_locale') != 'en-us':
+        veri['variations_safe_seed_locale'] = 'en-us'
+        modifiye = True
+
+    intl_blok = veri.get('intl')
+    if not isinstance(intl_blok, dict):
+        intl_blok = {}
+        veri['intl'] = intl_blok
+        modifiye = True
+    if intl_blok.get('app_locale') != 'en-US':
+        intl_blok['app_locale'] = 'en-US'
         modifiye = True
 
     hedef_vpc = [surum, 'us']
@@ -705,8 +733,8 @@ def _dil_blokunu_yedekten_geri_al(mevcut, ilk):
     degisti = False
     for anahtar in ("accept_languages", "selected_languages"):
         onceki = ilk.get(anahtar, _YOK)
-        beklenen = _eski_en_us_oncelik(onceki if onceki is not _YOK else None)
-        if mevcut.get(anahtar, _YOK) != beklenen:
+        araci = "en-US,en"
+        if mevcut.get(anahtar, _YOK) != araci:
             continue
         if onceki is _YOK:
             mevcut.pop(anahtar, None)
@@ -973,6 +1001,7 @@ def durum_analizi(tarayici_yolu, tarayici_adi=None):
         "last_patched_time": son_yama_zamani,
         "error": None,
         "country": "bilinmiyor",
+        "locale": "en-US",
         "profiles": [],
         "active_profiles": 0,
         "total_profiles": 0,
@@ -992,6 +1021,12 @@ def durum_analizi(tarayici_yolu, tarayici_adi=None):
         vpc_ulke = str(vpc[-1]).lower() if isinstance(vpc, list) and len(vpc) >= 2 else ''
         ls_region_ok = _ulke_yamali_mi(veri)
         durum["country"] = 'us' if (ls_region_ok and vpc_ulke == 'us') else (ulke or vpc_ulke or 'bilinmiyor')
+        intl = veri.get('intl')
+        app_locale = intl.get('app_locale') if isinstance(intl, dict) else None
+        if isinstance(app_locale, str) and app_locale.strip():
+            durum["locale"] = app_locale.strip()
+        else:
+            durum["locale"] = "bilinmiyor"
 
         profiller = profilleri_bul(tarayici_yolu, veri)
         active_profiles = sum(1 for p in profiller if p['is_patched'])

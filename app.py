@@ -1367,7 +1367,11 @@ class AnaPencere(ctk.CTk):
             lambda: self.tekil_kapat(isim, yol),
         )
         self._ayirici_cizgi(detay_alani)
-        self.detay_satiri(detay_alani, t("region"), bolge_bilgisi(durum['country']))
+        region_text = bolge_bilgisi(durum['country'])
+        locale_text = durum.get('locale', 'bilinmiyor')
+        if locale_text and locale_text != 'bilinmiyor':
+            region_text = f"{region_text} • {locale_text}"
+        self.detay_satiri(detay_alani, t("region"), region_text)
         self._ayirici_cizgi(detay_alani)
         self.detay_satiri(
             detay_alani,
