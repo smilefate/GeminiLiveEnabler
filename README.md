@@ -55,8 +55,6 @@ v2.0 fixes compatibility issues caused by Chrome updates and refreshes the inter
 | Region and language backup | Records the original browser region and language before changing them, so **Reset to Default** can restore those saved values. |
 | Profile account alerts | Highlights profiles without a detected Google account. |
 | Update notice | Checks the GitHub latest-release redirect no more than once every 24 hours during normal operation. |
-| English and Turkish UI | Chooses a default from Chrome's UI language (or Windows language), and lets you switch in the app. |
-| Single-instance guard | Prevents a second copy of the utility from running at the same time. |
 
 ## Privacy and Limitations
 
@@ -70,13 +68,11 @@ v2.0 fixes compatibility issues caused by Chrome updates and refreshes the inter
 
 ### Should I use a U.S. VPN for Ask Gemini or GLIC?
 
-To use Ask Gemini and other GLIC features, these features must be officially supported by Google in your region, or you must use a U.S.-location VPN service. A VPN is optional and cannot guarantee access: Google's Gemini web app availability is separate from Chrome's built-in GLIC rollout, which can also depend on account eligibility and Chrome version. Check [Google's current country and language availability](https://support.google.com/gemini/answer/13575153?hl=en) and follow applicable Google terms and local laws.
+To use Ask Gemini and other GLIC features, these features must be officially supported by Google in your region, or you must use a U.S.-location VPN service. A VPN is optional and cannot guarantee access: Google's Gemini web app availability is separate from Chrome's built-in GLIC rollout, which can also depend on account eligibility and Chrome version.
 
 ### Does enabling GLIC leave all existing Chrome settings unchanged?
 
 Not entirely: enabling intentionally changes GLIC-related flags, sets Chrome region metadata to the United States, and sets GLIC-related profile language preferences to English (en-US). It leaves unrelated browser settings unchanged. The original files are backed up; use **Restore Backup** for a full file-level rollback. **Disable** sets the primary `#glic` flag to **Disabled** (`glic@2`) and returns other app-changed GLIC flags to their recorded prior values, or to **Default** when they had no prior value. **Reset to Default** restores recorded original GLIC, region, and language values from the backup. Neither is a substitute for restoring the complete backup.
-
-The executable is written to `dist\GeminiLiveEnabler.exe`. PyInstaller builds are platform-specific, so create the Windows release on Windows.
 
 ## License
 
