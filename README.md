@@ -8,7 +8,7 @@
   <a href="https://github.com/smilefate/GeminiLiveEnabler/releases"><img src="https://img.shields.io/github/v/release/smilefate/GeminiLiveEnabler?style=flat-square&color=4C8DF6" alt="Latest Release"></a>
   <a href="https://github.com/smilefate/GeminiLiveEnabler/releases"><img src="https://img.shields.io/github/downloads/smilefate/GeminiLiveEnabler/total?style=flat-square&color=2ECC71&label=downloads" alt="Total Downloads"></a>
   <img src="https://img.shields.io/badge/platform-Windows-1A1D24?style=flat-square&logo=windows&logoColor=4C8DF6" alt="Windows">
-  <img src="https://img.shields.io/badge/UI-English%20%2F%20Türkçe-1A1D24?style=flat-square" alt="English and Turkish interface">
+  <img src="https://img.shields.io/badge/UI-English%20%2F%20TÃ¼rkÃ§e-1A1D24?style=flat-square" alt="English and Turkish interface">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ECC71?style=flat-square" alt="MIT License"></a>
 </p>
 
@@ -45,10 +45,14 @@ The app closes the target Chrome channel before editing its files. Save any work
 
 ## New in v2.0
 
+v2.0 fixes compatibility issues caused by Chrome updates and refreshes the interface. It also detects whether GLIC is already active, so you can apply flag changes or disable it without treating every browser as a fresh setup.
+
 | Feature | Details |
 | --- | --- |
-| Live flag discovery | Scans installed Chrome binaries locally and lists supported GLIC, Spark, and Actor flags. |
+| Channel-aware flag discovery | Reads each installed channel's `chrome.dll` and lists the GLIC, Spark, and Actor flags supported by that build. |
 | Presets and flag editor | Choose **#glic Only**, **Essential**, **Essential + Spark/Actor**, or **All Safe**; search and set individual flags to Default, Enabled, or Disabled. Saving a changed selection while GLIC is active exposes an **Apply Flag Changes** action on the browser detail and main screens. |
+| Enable, apply, or disable | Detects an already-enabled `#glic`, applies changed flags on request, and lets you disable GLIC. Unsupported flags are skipped for each channel. |
+| Region and language backup | Records the original browser region and language before changing them, so **Reset to Default** can restore those saved values. |
 | Profile account alerts | Highlights profiles without a detected Google account. |
 | Update notice | Checks the GitHub latest-release redirect no more than once every 24 hours during normal operation. |
 | English and Turkish UI | Chooses a default from Chrome's UI language (or Windows language), and lets you switch in the app. |
